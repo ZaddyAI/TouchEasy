@@ -1,0 +1,32 @@
+name: touchease
+description: "Floating Assistive Control Overlay for Android — like iPhone's AssistiveTouch for users with broken physical buttons."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  shared_preferences: ^2.3.4
+  flutter_colorpicker: ^1.1.0
+  google_fonts: ^8.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icons.jpg"
+  adaptive_icon_background: "#1a1a2e"
+  adaptive_icon_foreground: "assets/icons.jpg"
+
+flutter:
+  uses-material-design: true

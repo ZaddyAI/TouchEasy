@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TouchEase</string>
+    <string name="accessibility_description">TouchEase Accessibility Service enables system-wide actions like Back, Recents, Power Menu, Screenshot, and Lock Screen from the floating overlay button.</string>
+</resources>
