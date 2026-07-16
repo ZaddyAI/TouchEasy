@@ -23,13 +23,13 @@ class SettingsScreen extends StatelessWidget {
         builder: (context, provider, _) {
           final s = provider.settings;
           return ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             children: [
               const FloatingPreview(),
               const SizedBox(height: 32),
 
               _SectionHeader(title: 'Appearance', icon: Icons.palette_outlined),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               _SettingsCard(
                 child: Column(
                   children: [
@@ -43,7 +43,7 @@ class SettingsScreen extends StatelessWidget {
                         (s) => s.copyWith(overlayOpacity: v.round()),
                       ),
                     ),
-                    const Divider(height: 1),
+                    const Divider(height: 1, indent: 0),
                     _SliderTile(
                       title: 'Panel Opacity',
                       value: s.panelOpacity.toDouble(),
@@ -54,7 +54,7 @@ class SettingsScreen extends StatelessWidget {
                         (s) => s.copyWith(panelOpacity: v.round()),
                       ),
                     ),
-                    const Divider(height: 1),
+                    const Divider(height: 1, indent: 0),
                     _SliderTile(
                       title: 'Button Size',
                       value: s.overlaySizeDp.toDouble(),
@@ -73,66 +73,61 @@ class SettingsScreen extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Background Color',
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          ColorPicker(
-                            selectedColor: s.themeColor,
-                            onChanged: (c) => provider.update(
-                              (s) => s.copyWith(themeColor: c),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        'Background Color',
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      ColorPicker(
+                        selectedColor: s.themeColor,
+                        onChanged: (c) => provider.update(
+                          (s) => s.copyWith(themeColor: c),
+                        ),
                       ),
                       const SizedBox(height: 24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Text & Icon Color',
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          ColorPicker(
-                            selectedColor: s.textColor,
-                            onChanged: (c) => provider.update(
-                              (s) => s.copyWith(textColor: c),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        'Text & Icon Color',
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      ColorPicker(
+                        selectedColor: s.textColor,
+                        onChanged: (c) => provider.update(
+                          (s) => s.copyWith(textColor: c),
+                        ),
                       ),
                       const SizedBox(height: 24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Panel Theme',
-                            style: theme.textTheme.titleMedium,
+                      Text(
+                        'Panel Theme',
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SegmentedButton<String>(
+                        segments: const [
+                          ButtonSegment(
+                            value: 'light',
+                            label: Text('Light'),
                           ),
-                          SegmentedButton<String>(
-                            segments: const [
-                              ButtonSegment(
-                                value: 'light',
-                                label: Text('Light'),
-                              ),
-                              ButtonSegment(value: 'dark', label: Text('Dark')),
-                              ButtonSegment(value: 'auto', label: Text('Auto')),
-                            ],
-                            selected: {s.panelTheme},
-                            onSelectionChanged: (v) => provider.update(
-                              (s) => s.copyWith(panelTheme: v.first),
-                            ),
-                            style: SegmentedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                          ),
+                          ButtonSegment(value: 'dark', label: Text('Dark')),
+                          ButtonSegment(value: 'auto', label: Text('Auto')),
                         ],
+                        selected: {s.panelTheme},
+                        onSelectionChanged: (v) => provider.update(
+                          (s) => s.copyWith(panelTheme: v.first),
+                        ),
+                        style: SegmentedButton.styleFrom(
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -141,7 +136,7 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 32),
 
               _SectionHeader(title: 'Actions', icon: Icons.touch_app_outlined),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               ButtonReorderList(
                 enabledIds: s.enabledButtons,
                 order: s.buttonOrder.split(','),
@@ -158,7 +153,7 @@ class SettingsScreen extends StatelessWidget {
                 title: 'Behavior',
                 icon: Icons.settings_suggest_outlined,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               _SettingsCard(
                 child: SwitchListTile(
                   contentPadding: const EdgeInsets.symmetric(
@@ -178,7 +173,7 @@ class SettingsScreen extends StatelessWidget {
                       provider.update((s) => s.copyWith(startOnBoot: v)),
                 ),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
 
               FilledButton.icon(
                 onPressed: () => _applyAndClose(context),
@@ -187,11 +182,12 @@ class SettingsScreen extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   textStyle: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.1 * 12,
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.zero,
                   ),
                 ),
               ),
@@ -235,8 +231,7 @@ class _SectionHeader extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
+            style: theme.textTheme.labelLarge?.copyWith(
               color: theme.colorScheme.primary,
             ),
           ),
@@ -256,19 +251,13 @@ class _SettingsCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.zero,
         border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+          color: theme.colorScheme.outline.withValues(alpha: 0.15),
+          width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
-      child: ClipRRect(borderRadius: BorderRadius.circular(20), child: child),
+      child: child,
     );
   }
 }
@@ -301,12 +290,12 @@ class _SliderTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: theme.textTheme.titleMedium),
+              Text(title, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
               Text(
                 label,
-                style: theme.textTheme.titleMedium?.copyWith(
+                style: theme.textTheme.bodyLarge?.copyWith(
                   color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],

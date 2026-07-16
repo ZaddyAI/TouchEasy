@@ -10,7 +10,22 @@ class TouchEaseAccessibilityService : AccessibilityService() {
         instance = this
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            val pkg = event.packageName?.toString() ?: return
+
+            val isSystemDialog = pkg == "com.android.permissioncontroller" ||
+                    pkg == "com.google.android.permissioncontroller" ||
+                    pkg == "com.android.systemui" ||
+                    pkg == "com.android.packageinstaller"
+
+            if (isSystemDialog) {
+                OverlayService.currentService?.temporarilyHideOverlay()
+            } else {
+                OverlayService.currentService?.restoreOverlayIfHidden()
+            }
+        }
+    }
 
     override fun onInterrupt() {}
 

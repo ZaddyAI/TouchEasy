@@ -37,29 +37,19 @@ class _ButtonReorderListState extends State<ButtonReorderList> {
     return Container(
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.zero,
         border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+          color: theme.colorScheme.outline.withValues(alpha: 0.15),
+          width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       clipBehavior: Clip.antiAlias,
       child: ReorderableListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: _order.length,
-        proxyDecorator: (child, index, animation) => Material(
-          elevation: 8,
-          color: Colors.transparent,
-          shadowColor: theme.shadowColor.withValues(alpha: 0.2),
-          child: child,
-        ),
+        proxyDecorator: (child, index, animation) =>
+            Material(elevation: 0, color: Colors.transparent, child: child),
         onReorder: (oldIndex, newIndex) {
           setState(() {
             if (newIndex > oldIndex) newIndex--;

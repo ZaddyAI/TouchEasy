@@ -9,12 +9,16 @@ class OverlayBridge {
   }
 
   static Future<bool> hasWriteSettingsPermission() async {
-    final result = await _channel.invokeMethod<bool>('hasWriteSettingsPermission');
+    final result = await _channel.invokeMethod<bool>(
+      'hasWriteSettingsPermission',
+    );
     return result ?? false;
   }
 
   static Future<bool> hasAccessibilityPermission() async {
-    final result = await _channel.invokeMethod<bool>('hasAccessibilityPermission');
+    final result = await _channel.invokeMethod<bool>(
+      'hasAccessibilityPermission',
+    );
     return result ?? false;
   }
 
@@ -31,7 +35,9 @@ class OverlayBridge {
   }
 
   static Future<bool> hasBatteryOptimizationPermission() async {
-    final result = await _channel.invokeMethod<bool>('hasBatteryOptimizationPermission');
+    final result = await _channel.invokeMethod<bool>(
+      'hasBatteryOptimizationPermission',
+    );
     return result ?? false;
   }
 
@@ -52,7 +58,22 @@ class OverlayBridge {
     return result ?? false;
   }
 
-  static Future<void> updateOverlaySettings(Map<String, dynamic> settings) async {
+  static Future<void> hideOverlay() async {
+    await _channel.invokeMethod('hideOverlay');
+  }
+
+  static Future<void> showOverlay() async {
+    await _channel.invokeMethod('showOverlay');
+  }
+
+  static Future<bool> isOverlayHidden() async {
+    final result = await _channel.invokeMethod<bool>('isOverlayHidden');
+    return result ?? false;
+  }
+
+  static Future<void> updateOverlaySettings(
+    Map<String, dynamic> settings,
+  ) async {
     await _channel.invokeMethod('updateOverlaySettings', settings);
   }
 }

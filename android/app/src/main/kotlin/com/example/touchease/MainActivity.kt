@@ -51,6 +51,17 @@ class MainActivity : FlutterActivity() {
                 "isOverlayRunning" -> {
                     result.success(OverlayService.isRunning)
                 }
+                "hideOverlay" -> {
+                    OverlayService.currentService?.temporarilyHideOverlay()
+                    result.success(null)
+                }
+                "showOverlay" -> {
+                    OverlayService.currentService?.restoreOverlayIfHidden()
+                    result.success(null)
+                }
+                "isOverlayHidden" -> {
+                    result.success(OverlayService.wasAutoHidden)
+                }
                 "updateOverlaySettings" -> {
                     val args = call.arguments as? Map<String, Any>
                     if (args != null) {

@@ -33,7 +33,7 @@ class ColorPicker extends StatelessWidget {
 
     return InkWell(
       onTap: () => _openPicker(context),
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.zero,
       child: Container(
         width: 48,
         height: 48,
@@ -42,15 +42,8 @@ class ColorPicker extends StatelessWidget {
           shape: BoxShape.circle,
           border: Border.all(
             color: theme.colorScheme.outline.withValues(alpha: 0.2), 
-            width: 3,
+            width: 2,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.4), 
-              blurRadius: 8, 
-              offset: const Offset(0, 3),
-            ),
-          ],
         ),
         child: Icon(
           Icons.colorize_rounded, 
@@ -73,7 +66,7 @@ class ColorPicker extends StatelessWidget {
             'Select Color',
             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
           ),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
           content: SingleChildScrollView(
             child: BlockPicker(

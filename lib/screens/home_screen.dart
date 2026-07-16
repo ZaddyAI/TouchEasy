@@ -51,15 +51,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: theme.colorScheme.primaryContainer.withValues(
                           alpha: 0.3,
                         ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: theme.colorScheme.primary.withValues(
-                              alpha: 0.2,
-                            ),
-                            blurRadius: 30,
-                            spreadRadius: 5,
-                          ),
-                        ],
                       ),
                       child: Icon(
                         Icons.touch_app_rounded,
@@ -72,23 +63,21 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
                         'Your buttons, always within reach',
-                        style: theme.textTheme.titleMedium?.copyWith(
+                        style: theme.textTheme.bodyLarge?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w500,
                         ),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 32),
                       Text(
                         'Required Permissions',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
+                        style: theme.textTheme.labelLarge?.copyWith(
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -100,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         granted: status.overlay == PermissionState.granted,
                         onRequest: () => handler.requestOverlayPermission(),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       _PermissionTile(
                         icon: Icons.settings_brightness,
                         title: 'Write Settings',
@@ -110,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onRequest: () =>
                             handler.requestWriteSettingsPermission(),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       _PermissionTile(
                         icon: Icons.accessibility_new_rounded,
                         title: 'Accessibility Service',
@@ -121,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onRequest: () =>
                             handler.requestAccessibilityPermission(),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       _PermissionTile(
                         icon: Icons.battery_charging_full_rounded,
                         title: 'Battery Optimization',
@@ -133,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onRequest: () =>
                             handler.requestBatteryOptimizationPermission(),
                       ),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 32),
                       FilledButton.icon(
                         onPressed: status.allGranted
                             ? () => _startService(context)
@@ -143,15 +132,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 20),
                           textStyle: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0.1 * 12,
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
                       OutlinedButton.icon(
                         onPressed: () => Navigator.push(
                           context,
@@ -163,8 +153,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         label: const Text('Settings'),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 20),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero,
                           ),
                           side: BorderSide(
                             color: theme.colorScheme.outline.withValues(
@@ -172,8 +162,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           textStyle: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 0.1 * 12,
                           ),
                         ),
                       ),
@@ -196,8 +187,8 @@ class _HomeScreenState extends State<HomeScreen> {
         SnackBar(
           content: const Text('TouchEase overlay is now active'),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.zero,
           ),
           margin: const EdgeInsets.all(16),
         ),
@@ -235,26 +226,18 @@ class _PermissionTile extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       decoration: BoxDecoration(
         color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.zero,
         border: Border.all(
           color: granted
               ? grantedColor.withValues(alpha: 0.5)
-              : theme.colorScheme.outline.withValues(alpha: 0.1),
-          width: 1.5,
+              : theme.colorScheme.outline.withValues(alpha: 0.15),
+          width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: [
               Container(
@@ -278,16 +261,15 @@ class _PermissionTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                      style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
-                        height: 1.2,
                       ),
                     ),
                   ],
@@ -300,8 +282,8 @@ class _PermissionTile extends StatelessWidget {
                 FilledButton.tonal(
                   onPressed: onRequest,
                   style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
                     ),
                   ),
                   child: const Text('Grant'),

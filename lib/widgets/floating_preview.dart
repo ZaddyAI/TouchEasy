@@ -27,8 +27,7 @@ class FloatingPreview extends StatelessWidget {
           children: [
             Text(
               'Preview',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
+              style: theme.textTheme.labelLarge?.copyWith(
                 color: theme.colorScheme.primary,
               ),
             ),
@@ -44,18 +43,11 @@ class FloatingPreview extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.zero,
                 border: Border.all(
                   color: isDark ? Colors.white12 : Colors.white60,
-                  width: 2,
+                  width: 1,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: theme.shadowColor.withValues(alpha: 0.1),
-                    blurRadius: 15,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
               ),
               child: Stack(
                 alignment: Alignment.center,
@@ -69,7 +61,6 @@ class FloatingPreview extends StatelessWidget {
                       height: 12,
                       decoration: BoxDecoration(
                         color: isDark ? Colors.white24 : Colors.black12,
-                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                   ),
@@ -81,7 +72,6 @@ class FloatingPreview extends StatelessWidget {
                       height: 12,
                       decoration: BoxDecoration(
                         color: isDark ? Colors.white12 : Colors.black12,
-                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                   ),
@@ -94,16 +84,9 @@ class FloatingPreview extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: bgColor,
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
                       border: Border.all(
                         color: Colors.white.withValues(alpha: 0.3),
-                        width: 1.5,
+                        width: 1,
                       ),
                     ),
                     child: Icon(
